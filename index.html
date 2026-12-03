@@ -1,0 +1,1935 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Álbum Copa Libertadores 2023 Panini — Catálogo Interactivo</title>
+  <!-- Fuente Inter para máxima legibilidad en tablas deportivas y celulares -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS desde CDN (100% listo para GitHub Pages / Netlify) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            pitch: {
+              950: '#050709',
+              900: '#0A0E12',
+              850: '#10161C',
+              800: '#161E26',
+              700: '#1F2A35',
+            },
+            gold: {
+              300: '#FDE047',
+              400: '#FACC15',
+              500: '#EAB308',
+              600: '#CA8A04',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Ocultar barra de scroll en la barra de accesos rápidos */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* Desplazamiento suave global para saltos de grupo */
+    html {
+      scroll-behavior: smooth;
+    }
+    /* Línea deportiva superior Dorado + Verde Neón */
+    .sport-ribbon {
+      background: linear-gradient(90deg, #EAB308 0%, #FDE047 35%, #4ADE80 70%, #86EFAC 100%);
+    }
+    /* Fondo deportivo nocturno estilo estadio iluminado */
+    .stadium-dark-bg {
+      background-color: #050709;
+      background-image:
+        radial-gradient(circle at 12% 0%, rgba(250, 204, 21, 0.10) 0%, transparent 42%),
+        radial-gradient(circle at 88% 0%, rgba(74, 222, 128, 0.11) 0%, transparent 42%);
+    }
+    /* Textura diagonal deportiva sutil para el banner */
+    .sport-stripes {
+      background-image: repeating-linear-gradient(
+        -30deg,
+        rgba(250, 204, 21, 0.04) 0px,
+        rgba(250, 204, 21, 0.04) 8px,
+        transparent 8px,
+        transparent 20px
+      );
+    }
+  </style>
+</head>
+<body class="stadium-dark-bg text-emerald-100 font-sans antialiased selection:bg-amber-400 selection:text-black pb-40">
+
+  <!-- Línea deportiva superior -->
+  <div class="h-1.5 w-full sport-ribbon"></div>
+
+  <!-- ==================== 1. BANNER SUPERIOR DE OFERTA CON CONTADOR EN VIVO ==================== -->
+  <div id="offer-banner" class="relative overflow-hidden bg-gradient-to-r from-black via-pitch-900 to-emerald-950/90 border-b border-amber-400/40 text-white shadow-lg">
+    <div class="absolute inset-0 sport-stripes pointer-events-none"></div>
+    <div class="relative max-w-7xl mx-auto px-3 sm:px-4 py-3 flex flex-col md:flex-row md:items-center md:justify-between gap-2.5 sm:gap-4">
+      <!-- Bloque izquierdo: Oferta y fecha límite -->
+      <div class="flex items-start sm:items-center gap-3 min-w-0">
+        <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br from-amber-300 via-amber-400 to-amber-500 text-black shrink-0 shadow-md shadow-amber-500/20">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
+          </svg>
+        </span>
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="px-1.5 py-0.5 rounded bg-emerald-400 text-black text-[10px] font-black tracking-wider uppercase">
+              LIBERTADORES 2023
+            </span>
+            <p id="offer-title" class="text-sm sm:text-base font-black tracking-tight text-amber-300 leading-snug">
+              OFERTA "DESCUENTO 20%"
+            </p>
+          </div>
+          <p id="offer-end-date" class="text-xs text-emerald-200/90 font-medium mt-0.5">
+            Termina el 30 de diciembre de 2026 a las 23:59
+          </p>
+        </div>
+      </div>
+
+      <!-- Bloque derecho: Contador regresivo en vivo -->
+      <div class="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-3 shrink-0">
+        <span id="offer-countdown-label" class="text-[11px] sm:text-xs font-bold text-emerald-300 leading-tight">
+          ⚡ Falta este tiempo para caducar la oferta:
+        </span>
+
+        <div id="offer-countdown-wrap" class="flex items-center gap-1.5" aria-live="polite">
+          <div class="min-w-[46px] px-2 py-1.5 rounded-xl bg-black/80 border border-amber-400/40 text-center shadow-inner">
+            <span id="cd-days" class="block text-sm sm:text-base font-black leading-none tabular-nums text-amber-300">00</span>
+            <span class="block text-[9px] uppercase tracking-wider text-emerald-300 mt-0.5 font-bold">Días</span>
+          </div>
+          <span class="text-amber-400 font-black text-xs">:</span>
+          <div class="min-w-[46px] px-2 py-1.5 rounded-xl bg-black/80 border border-amber-400/40 text-center shadow-inner">
+            <span id="cd-hours" class="block text-sm sm:text-base font-black leading-none tabular-nums text-amber-300">00</span>
+            <span class="block text-[9px] uppercase tracking-wider text-emerald-300 mt-0.5 font-bold">Horas</span>
+          </div>
+          <span class="text-amber-400 font-black text-xs">:</span>
+          <div class="min-w-[46px] px-2 py-1.5 rounded-xl bg-black/80 border border-amber-400/40 text-center shadow-inner">
+            <span id="cd-minutes" class="block text-sm sm:text-base font-black leading-none tabular-nums text-amber-300">00</span>
+            <span class="block text-[9px] uppercase tracking-wider text-emerald-300 mt-0.5 font-bold">Min</span>
+          </div>
+          <span class="text-amber-400 font-black text-xs">:</span>
+          <div class="min-w-[46px] px-2 py-1.5 rounded-xl bg-emerald-400/15 border border-emerald-400/60 text-center shadow-sm">
+            <span id="cd-seconds" class="block text-sm sm:text-base font-black leading-none tabular-nums text-emerald-300">00</span>
+            <span class="block text-[9px] uppercase tracking-wider text-amber-300 mt-0.5 font-bold">Seg</span>
+          </div>
+        </div>
+
+        <span id="offer-expired-badge" class="hidden inline-flex items-center px-3 py-1.5 rounded-xl bg-zinc-900 border border-zinc-700 text-xs font-bold text-zinc-400">
+          Oferta finalizada
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 2. ENCABEZADO Y BARRA DE ACCESOS RÁPIDOS STICKY ==================== -->
+  <header class="bg-black/92 backdrop-blur-md border-b border-amber-400/25 sticky top-0 z-30 shadow-lg shadow-black/50">
+    <div class="max-w-7xl mx-auto px-3 sm:px-4 py-2.5 space-y-2">
+      <!-- Fila 1: Título, estado de stock y botón actualizar -->
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-amber-400 via-amber-500 to-emerald-500 text-black flex items-center justify-center shrink-0 shadow-md shadow-amber-500/20 border border-amber-300/60">
+            <span class="text-lg sm:text-xl leading-none" aria-hidden="true">🏆</span>
+          </div>
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+              <h1 id="album-title" class="text-sm sm:text-lg font-black text-amber-300 tracking-tight truncate">
+                Álbum Copa Libertadores 2023 Panini
+              </h1>
+              <span id="stock-source-badge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-bold bg-amber-400/15 text-amber-300 border border-amber-400/40">
+                <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+                Modo demostración
+              </span>
+            </div>
+            <div class="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-[11px] text-zinc-400">
+              <span id="stock-available-text" class="font-bold text-emerald-300">0 disponibles</span>
+              <span class="text-zinc-600">·</span>
+              <span id="stock-out-text" class="font-medium text-zinc-400">0 agotadas</span>
+              <span class="text-zinc-600">·</span>
+              <span class="font-semibold text-amber-200/80">557 figuritas (CL1–CL13 y 1–544)</span>
+              <span id="last-updated-label" class="hidden sm:inline text-emerald-400/70"></span>
+            </div>
+          </div>
+        </div>
+
+        <button
+          id="reload-stock-btn"
+          type="button"
+          title="Actualizar stock desde Google Sheets"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-emerald-400 hover:to-emerald-300 active:scale-95 text-black text-xs font-black transition-all shrink-0 shadow-md shadow-amber-500/20"
+        >
+          <svg id="reload-icon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          <span class="hidden sm:inline">Actualizar stock</span>
+          <span class="sm:hidden">Stock</span>
+        </button>
+      </div>
+
+      <!-- Fila 2: Accesos rápidos de salto suave (CL y Grupos A..H) -->
+      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-1.5 border-t border-zinc-800/90">
+        <span class="text-[10px] font-black uppercase tracking-wider text-amber-400/90 shrink-0 mr-0.5">⚡ Ir a:</span>
+        <div id="jump-bar" class="flex items-center gap-1.5 shrink-0">
+          <!-- Botones de salto generados dinámicamente -->
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 3. CONTENIDO PRINCIPAL ==================== -->
+  <main class="max-w-7xl mx-auto px-2.5 sm:px-4 pt-3 space-y-3">
+
+    <!-- Indicador de carga -->
+    <div id="loading-banner" class="hidden rounded-2xl bg-pitch-900 border border-emerald-400/40 text-emerald-300 px-4 py-3 flex items-center justify-center gap-2.5 text-sm font-bold shadow-md">
+      <svg class="w-4 h-4 animate-spin text-amber-300" fill="none" viewBox="0 0 24 24" aria-hidden="true">
+        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+      </svg>
+      <span>Cargando stock en vivo desde Google Sheets...</span>
+    </div>
+
+    <!-- Banner de error si falla el enlace CSV -->
+    <div id="error-banner" class="hidden rounded-2xl bg-rose-950/80 border border-rose-500/50 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="flex items-start gap-2.5 text-rose-100">
+        <svg class="w-5 h-5 text-rose-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+        </svg>
+        <div class="text-xs sm:text-sm">
+          <p class="font-bold text-amber-300">No se pudo cargar tu Google Sheets CSV</p>
+          <p id="error-detail" class="text-rose-200 mt-0.5">Se mantiene el modo demostración para que el catálogo siga funcionando.</p>
+        </div>
+      </div>
+      <button
+        id="retry-load-btn"
+        type="button"
+        class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold shrink-0 transition-colors"
+      >
+        Reintentar
+      </button>
+    </div>
+
+    <!-- Barra de herramientas: Buscador/Pegado rápido + Filtros + Leyenda -->
+    <section class="bg-pitch-900/95 rounded-2xl border border-zinc-800 border-t-2 border-t-amber-400/70 p-3 sm:p-4 shadow-xl space-y-2.5">
+      <!-- Buscador / pegado rápido -->
+      <div class="flex flex-col sm:flex-row gap-2">
+        <div class="relative flex-1">
+          <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-amber-400/80">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+            </svg>
+          </span>
+          <input
+            id="search-paste-input"
+            type="text"
+            placeholder="Buscar equipo/número o pegar faltantes: CL1, CL10, 18, 222, 409, Alianza, Melgar..."
+            class="w-full pl-9 pr-9 py-2.5 rounded-xl border border-zinc-700 bg-black/80 focus:bg-black focus:border-emerald-400 focus:ring-2 focus:ring-emerald-400/25 outline-none text-sm text-emerald-100 placeholder:text-zinc-500 transition-all"
+          />
+          <button
+            id="clear-input-btn"
+            type="button"
+            aria-label="Limpiar búsqueda"
+            class="hidden absolute inset-y-0 right-0 pr-3 flex items-center text-zinc-400 hover:text-amber-300"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <button
+          id="mark-list-btn"
+          type="button"
+          class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-400 to-emerald-300 hover:from-amber-400 hover:to-amber-300 active:scale-[0.99] text-black font-black text-xs sm:text-sm shadow-md shadow-emerald-500/20 transition-all shrink-0"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.8" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+          <span>Marcar disponibles</span>
+        </button>
+      </div>
+
+      <!-- Aviso de resultado de pegado rápido -->
+      <div id="paste-feedback" class="hidden rounded-xl bg-black/80 border border-zinc-700 p-2.5 text-xs space-y-1 relative">
+        <button
+          id="close-feedback-btn"
+          type="button"
+          aria-label="Cerrar aviso"
+          class="absolute top-2 right-2 p-1 rounded-lg text-zinc-400 hover:text-amber-300 hover:bg-zinc-800"
+        >
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+        <div id="paste-feedback-body" class="pr-6 space-y-1"></div>
+      </div>
+
+      <!-- Fila de filtros rápidos -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+        <div id="filter-pills" class="flex flex-wrap items-center gap-1.5">
+          <!-- Filtros: Todas, Disponibles, Especiales, Básicas, Seleccionadas -->
+        </div>
+        <span class="text-[11px] text-amber-300/90 font-bold">
+          ⚡ ≤10 en 1 fila · 17 por club en 2 filas (10 + 7)
+        </span>
+      </div>
+
+      <!-- Leyenda compacta de estados -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-1.5 border-t border-zinc-800 text-[11px] font-semibold text-zinc-300">
+        <div class="flex flex-wrap items-center gap-x-3.5 gap-y-1">
+          <span class="inline-flex items-center gap-1.5">
+            <span class="w-3.5 h-3.5 rounded bg-pitch-800 border border-emerald-400/50 inline-block"></span>
+            <span class="text-emerald-200">Básica</span>
+          </span>
+          <span class="inline-flex items-center gap-1.5">
+            <span class="w-3.5 h-3.5 rounded bg-amber-950 border-2 border-amber-400 inline-block"></span>
+            <span class="text-amber-300">Especial ★</span>
+          </span>
+          <span class="inline-flex items-center gap-1.5">
+            <span class="w-3.5 h-3.5 rounded bg-emerald-400 border border-emerald-200 inline-block"></span>
+            <span class="text-emerald-300">Seleccionada</span>
+          </span>
+          <span class="inline-flex items-center gap-1.5">
+            <span class="w-3.5 h-3.5 rounded bg-zinc-950 border border-zinc-800 inline-block opacity-70"></span>
+            <span class="text-zinc-500">Agotada</span>
+          </span>
+        </div>
+        <span class="text-[11px] text-zinc-400 font-medium">
+          Toca cualquier número para sumarlo a tu pedido
+        </span>
+      </div>
+    </section>
+
+    <!-- ==================== LISTA CONTINUA DEL ÁLBUM (557 FIGURITAS) ==================== -->
+    <section aria-label="Lista completa del Álbum Copa Libertadores 2023 Panini">
+      <div class="bg-pitch-900 rounded-2xl border border-zinc-800 shadow-2xl overflow-hidden">
+        <div id="rows-container" class="divide-y divide-zinc-800/90">
+          <!-- Bloques CL + 32 clubes generados dinámicamente -->
+        </div>
+      </div>
+
+      <!-- Estado vacío cuando un filtro o búsqueda no devuelve resultados -->
+      <div id="empty-state" class="hidden mt-3 bg-pitch-900 rounded-2xl border border-zinc-800 p-8 text-center shadow-lg">
+        <div class="w-11 h-11 rounded-2xl bg-amber-400/15 text-amber-300 border border-amber-400/30 flex items-center justify-center mx-auto mb-2.5">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+          </svg>
+        </div>
+        <h2 class="text-sm font-bold text-amber-300">No hay figuritas que coincidan</h2>
+        <p class="text-xs text-zinc-400 mt-1">Prueba quitando el filtro activo o limpiando tu búsqueda.</p>
+        <button
+          id="reset-filters-btn"
+          type="button"
+          class="mt-3 px-4 py-2 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-black text-xs font-black transition-colors"
+        >
+          Mostrar todo el álbum
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 4. BARRA INFERIOR FIJA (STICKY BAR) ==================== -->
+  <footer class="fixed bottom-0 inset-x-0 z-40 bg-black/95 backdrop-blur-md text-white shadow-[0_-10px_30px_rgba(0,0,0,0.85)]">
+    <div class="h-1 w-full sport-ribbon"></div>
+    <div class="max-w-7xl mx-auto px-3 sm:px-4 py-2.5 sm:py-3">
+      <div class="flex items-center justify-between gap-2 sm:gap-4">
+        <!-- Resumen interactivo de pedido -->
+        <button
+          id="open-detail-btn"
+          type="button"
+          class="flex items-center gap-2.5 sm:gap-3 text-left rounded-xl p-1.5 -ml-1.5 hover:bg-white/5 transition-colors min-w-0"
+          title="Ver detalle de tu pedido"
+        >
+          <div class="relative w-11 h-11 rounded-xl bg-pitch-850 border border-amber-400/50 text-amber-300 flex items-center justify-center shrink-0 shadow-sm">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+            </svg>
+            <span id="sticky-count" class="absolute -top-1.5 -right-1.5 min-w-[22px] h-5 px-1 rounded-full bg-emerald-400 border border-black text-black text-[11px] font-black flex items-center justify-center shadow-sm">
+              0
+            </span>
+          </div>
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
+              <span class="text-[11px] font-medium text-zinc-400">
+                Suma: <span id="sticky-subtotal" class="font-semibold text-zinc-400 line-through">S/ 0.00</span>
+              </span>
+              <span id="sticky-discount-pill" class="inline-flex items-center px-1.5 py-0.5 rounded-md bg-amber-400 text-black text-[10px] font-black">
+                Descuento 20% (-S/ 0.00)
+              </span>
+            </div>
+            <div class="flex items-baseline gap-2 mt-0.5">
+              <p id="sticky-total" class="text-base sm:text-lg font-black text-emerald-300 leading-tight truncate">
+                S/ 0.00
+              </p>
+              <span class="text-[11px] font-bold text-amber-300 underline shrink-0">Ver detalle</span>
+            </div>
+          </div>
+        </button>
+
+        <!-- Acciones: Limpiar + Enviar por WhatsApp -->
+        <div class="flex items-center gap-2 shrink-0">
+          <button
+            id="clear-selection-btn"
+            type="button"
+            disabled
+            class="px-3 py-2.5 rounded-xl border border-zinc-700 text-zinc-200 hover:text-amber-300 hover:border-amber-400/60 hover:bg-amber-400/10 disabled:opacity-35 disabled:pointer-events-none text-xs sm:text-sm font-bold transition-colors"
+          >
+            Limpiar
+          </button>
+
+          <button
+            id="whatsapp-btn"
+            type="button"
+            class="inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl bg-gradient-to-r from-emerald-400 to-emerald-300 hover:from-amber-400 hover:to-amber-300 active:scale-95 text-black font-black text-xs sm:text-sm shadow-lg shadow-emerald-500/25 transition-all"
+          >
+            <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.391c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.828 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.172.109-1.891-.125-.438-.141-1-.328-1.719-.641-3.016-1.313-4.984-4.359-5.141-4.563-.141-.203-1.219-1.625-1.219-3.109s.766-2.203 1.047-2.5c.281-.297.609-.375.813-.375.203 0 .406.016.578.016.188 0 .438-.078.688.516.25.609.859 2.094.938 2.25.078.156.125.344.031.547-.094.203-.156.328-.313.5-.156.172-.313.391-.453.516-.156.141-.313.297-.141.594.172.297.766 1.266 1.656 2.063 1.141 1.016 2.109 1.328 2.406 1.484.297.156.469.125.641-.078.172-.203.75-.875.953-1.172.203-.297.406-.25.672-.156.266.094 1.719.813 2.016.953.297.156.5.219.578.344.078.125.078.734-.172 1.438z" />
+            </svg>
+            <span class="hidden sm:inline">Enviar pedido por WhatsApp</span>
+            <span class="sm:hidden">Pedir</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== 5. MODAL DE DETALLE DEL PEDIDO ==================== -->
+  <div id="detail-modal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/85 backdrop-blur-xs">
+    <div class="bg-pitch-900 w-full sm:max-w-lg rounded-t-3xl sm:rounded-2xl shadow-2xl max-h-[86vh] flex flex-col overflow-hidden border border-amber-400/35">
+      <div class="h-1.5 w-full sport-ribbon shrink-0"></div>
+      <div class="px-5 py-4 bg-black text-white flex items-center justify-between border-b border-zinc-800">
+        <div>
+          <h3 class="text-base font-black tracking-tight text-amber-300">🏆 Detalle de tu pedido</h3>
+          <p id="modal-count-label" class="text-xs text-emerald-300 font-semibold">0 figuritas seleccionadas</p>
+        </div>
+        <button
+          id="close-detail-btn"
+          type="button"
+          class="p-2 rounded-xl text-zinc-400 hover:text-amber-300 hover:bg-zinc-900 transition-colors"
+          aria-label="Cerrar detalle"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="modal-body" class="p-4 sm:p-5 overflow-y-auto space-y-2.5 flex-1 bg-pitch-950"></div>
+
+      <div class="px-5 py-4 bg-black border-t border-zinc-800 space-y-3">
+        <div class="space-y-1.5 text-xs sm:text-sm">
+          <div class="flex items-center justify-between text-zinc-400">
+            <span>Subtotal</span>
+            <span id="modal-subtotal" class="font-semibold text-zinc-200">S/ 0.00</span>
+          </div>
+          <div id="modal-discount-row" class="flex items-center justify-between text-amber-300 font-bold">
+            <span id="modal-discount-label">Descuento (20%)</span>
+            <span id="modal-discount">-S/ 0.00</span>
+          </div>
+          <div class="pt-2 border-t border-zinc-800 flex items-center justify-between text-base font-black text-white">
+            <span>Total a pagar</span>
+            <span id="modal-total" class="text-emerald-300">S/ 0.00</span>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <button
+            id="copy-order-btn"
+            type="button"
+            class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-pitch-850 hover:bg-pitch-800 border border-amber-400/40 text-amber-300 text-sm font-bold transition-colors"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+            <span>Copiar texto</span>
+          </button>
+          <button
+            id="modal-whatsapp-btn"
+            type="button"
+            class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-black text-sm font-black transition-colors"
+          >
+            <span>Enviar por WhatsApp</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 6. MODAL DE CONFIRMACIÓN PARA LIMPIAR ==================== -->
+  <div id="confirm-clear-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-xs">
+    <div class="bg-pitch-900 border border-amber-400/35 w-full max-w-sm rounded-2xl shadow-2xl p-5 space-y-4">
+      <div class="flex items-start gap-3">
+        <div class="w-10 h-10 rounded-xl bg-amber-400/15 border border-amber-400/40 text-amber-300 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+          </svg>
+        </div>
+        <div>
+          <h3 class="text-base font-bold text-amber-300">¿Limpiar toda tu selección?</h3>
+          <p class="text-xs text-zinc-400 mt-1">Se desmarcarán todas las figuritas que elegiste en la lista.</p>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2">
+        <button
+          id="cancel-clear-btn"
+          type="button"
+          class="px-4 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-sm font-semibold transition-colors"
+        >
+          Cancelar
+        </button>
+        <button
+          id="confirm-clear-btn"
+          type="button"
+          class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-sm font-bold transition-colors"
+        >
+          Sí, limpiar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 7. NOTIFICACIÓN FLOTANTE (TOAST) ==================== -->
+  <div id="toast" class="pointer-events-none fixed top-24 left-1/2 -translate-x-1/2 z-50 opacity-0 transition-opacity duration-200">
+    <div id="toast-content" class="px-4 py-2.5 rounded-xl bg-black border-2 border-amber-400 text-emerald-300 text-xs sm:text-sm font-extrabold shadow-2xl whitespace-nowrap"></div>
+  </div>
+
+  <!-- ==================== 8. LÓGICA JAVASCRIPT ==================== -->
+  <script>
+    /* =========================================================================
+       1. CONFIGURACIÓN PRINCIPAL — EDITA SOLO ESTE BLOQUE
+       ========================================================================= */
+    const CONFIG = {
+      nombreAlbum: "🏆 Álbum Copa Libertadores 2023 Panini",
+      // Número de WhatsApp con código de país, sin "+" ni espacios (Ej. Perú: "51999999999")
+      whatsapp: "51999999999",
+      moneda: "S/",
+      // Precios por defecto (se usan si una fila en tu Google Sheet no especifica precio)
+      precioNormal: 1.00,
+      precioEspecial: 3.00,
+      // Porcentaje de descuento promocional sobre la suma total (usa 0 para desactivar)
+      descuentoPorcentaje: 20,
+      // Fecha y hora límite de la oferta en formato AAAA-MM-DDTHH:MM:SS
+      // Al vencer, el banner cambia a "Oferta finalizada" y el descuento pasa a 0% automáticamente.
+      ofertaFin: "2026-12-30T23:59:00",
+      // Pega aquí el enlace CSV de tu Google Sheet (Archivo → Compartir → Publicar en la web → CSV)
+      // Columnas esperadas en fila 1: N (o codigo), Equipo, Tipo, precio, stock
+      // Si lo dejas vacío "", se activa el Modo Demostración con stock determinístico (fijo).
+      sheetCsvUrl: ""
+    };
+
+    /* =========================================================================
+       2. ESTILOS DEPORTIVOS OSCUROS POR GRUPO (CL + GRUPOS A..H)
+       ========================================================================= */
+    const GROUP_STYLES = {
+      CL: {
+        badgeBg: "bg-amber-400 text-black",
+        jumpBtn: "bg-amber-400 hover:bg-amber-300 text-black border-amber-300",
+        rowTint: "bg-amber-500/[0.06]",
+        stickyTint: "bg-amber-500/[0.09]",
+        borderLeft: "border-l-amber-400"
+      },
+      A: {
+        badgeBg: "bg-emerald-400 text-black",
+        jumpBtn: "bg-emerald-400/20 hover:bg-emerald-400 hover:text-black text-emerald-300 border-emerald-400/50",
+        rowTint: "bg-emerald-500/[0.04]",
+        stickyTint: "bg-emerald-500/[0.07]",
+        borderLeft: "border-l-emerald-400"
+      },
+      B: {
+        badgeBg: "bg-lime-400 text-black",
+        jumpBtn: "bg-lime-400/20 hover:bg-lime-400 hover:text-black text-lime-300 border-lime-400/50",
+        rowTint: "bg-lime-500/[0.035]",
+        stickyTint: "bg-lime-500/[0.06]",
+        borderLeft: "border-l-lime-400"
+      },
+      C: {
+        badgeBg: "bg-amber-300 text-black",
+        jumpBtn: "bg-amber-400/20 hover:bg-amber-300 hover:text-black text-amber-300 border-amber-400/50",
+        rowTint: "bg-amber-400/[0.04]",
+        stickyTint: "bg-amber-400/[0.07]",
+        borderLeft: "border-l-amber-300"
+      },
+      D: {
+        badgeBg: "bg-teal-300 text-black",
+        jumpBtn: "bg-teal-400/20 hover:bg-teal-300 hover:text-black text-teal-300 border-teal-400/50",
+        rowTint: "bg-teal-400/[0.04]",
+        stickyTint: "bg-teal-400/[0.07]",
+        borderLeft: "border-l-teal-300"
+      },
+      E: {
+        badgeBg: "bg-green-400 text-black",
+        jumpBtn: "bg-green-400/20 hover:bg-green-400 hover:text-black text-green-300 border-green-400/50",
+        rowTint: "bg-green-500/[0.04]",
+        stickyTint: "bg-green-500/[0.07]",
+        borderLeft: "border-l-green-400"
+      },
+      F: {
+        badgeBg: "bg-yellow-400 text-black",
+        jumpBtn: "bg-yellow-400/20 hover:bg-yellow-400 hover:text-black text-yellow-300 border-yellow-400/50",
+        rowTint: "bg-yellow-400/[0.04]",
+        stickyTint: "bg-yellow-400/[0.07]",
+        borderLeft: "border-l-yellow-400"
+      },
+      G: {
+        badgeBg: "bg-emerald-300 text-black",
+        jumpBtn: "bg-emerald-300/20 hover:bg-emerald-300 hover:text-black text-emerald-200 border-emerald-300/50",
+        rowTint: "bg-emerald-400/[0.04]",
+        stickyTint: "bg-emerald-400/[0.07]",
+        borderLeft: "border-l-emerald-300"
+      },
+      H: {
+        badgeBg: "bg-amber-500 text-black",
+        jumpBtn: "bg-amber-500/20 hover:bg-amber-400 hover:text-black text-amber-300 border-amber-500/50",
+        rowTint: "bg-amber-500/[0.04]",
+        stickyTint: "bg-amber-500/[0.07]",
+        borderLeft: "border-l-amber-500"
+      }
+    };
+
+    /* =========================================================================
+       3. ESTRUCTURA EXACTA DEL ÁLBUM COPA LIBERTADORES 2023 PANINI (557 FIGURITAS)
+       - CL1 a CL9 (Intro Libertadores: Especiales CL1, CL2, CL3, CL9)
+       - CL10 a CL13 (The King Pelé: Especiales CL10, CL11)
+       - 32 Equipos (1 al 544, 17 figuritas c/u: la 1ª y la 8ª de cada club son Especiales)
+       ========================================================================= */
+    const TEAMS_2023 = [
+      // Grupo A (1 - 68)
+      { groupId: "A", name: "SD Aucas", start: 1 },
+      { groupId: "A", name: "CR Flamengo", start: 18 },
+      { groupId: "A", name: "CD Ñublense", start: 35 },
+      { groupId: "A", name: "Racing Club", start: 52, isLastInGroup: true },
+      // Grupo B (69 - 136)
+      { groupId: "B", name: "Independiente Medellín", start: 69 },
+      { groupId: "B", name: "Sport Club Internacional", start: 86 },
+      { groupId: "B", name: "Metropolitanos FC", start: 103 },
+      { groupId: "B", name: "Club Nacional", start: 120, isLastInGroup: true },
+      // Grupo C (137 - 204)
+      { groupId: "C", name: "Barcelona SC Guayaquil", start: 137 },
+      { groupId: "C", name: "Bolívar La Paz", start: 154 },
+      { groupId: "C", name: "Club Cerro Porteño", start: 171 },
+      { groupId: "C", name: "SE Palmeiras", start: 188, isLastInGroup: true },
+      // Grupo D (205 - 272)
+      { groupId: "D", name: "Fluminense Football Club", start: 205 },
+      { groupId: "D", name: "CA River Plate", start: 222 },
+      { groupId: "D", name: "Club Sporting Cristal", start: 239 },
+      { groupId: "D", name: "The Strongest La Paz", start: 256, isLastInGroup: true },
+      // Grupo E (273 - 340)
+      { groupId: "E", name: "AA Argentinos Juniors", start: 273 },
+      { groupId: "E", name: "Sport Club Corinthians Paulista", start: 290 },
+      { groupId: "E", name: "Independiente del Valle", start: 307 },
+      { groupId: "E", name: "Liverpool FC Montevideo", start: 324, isLastInGroup: true },
+      // Grupo F (341 - 408)
+      { groupId: "F", name: "CA Boca Juniors", start: 341 },
+      { groupId: "F", name: "CSD Colo Colo", start: 358 },
+      { groupId: "F", name: "Monagas SC", start: 375 },
+      { groupId: "F", name: "Deportivo Pereira", start: 392, isLastInGroup: true },
+      // Grupo G (409 - 476)
+      { groupId: "G", name: "Club Alianza Lima", start: 409 },
+      { groupId: "G", name: "Club Athletico Paranaense", start: 426 },
+      { groupId: "G", name: "Clube Atlético Mineiro", start: 443 },
+      { groupId: "G", name: "Club Libertad", start: 460, isLastInGroup: true },
+      // Grupo H (477 - 544)
+      { groupId: "H", name: "Atlético Nacional", start: 477 },
+      { groupId: "H", name: "FBC Melgar", start: 494 },
+      { groupId: "H", name: "Olimpia Asunción", start: 511 },
+      { groupId: "H", name: "Club Atlético Patronato", start: 528, isLastInGroup: true }
+    ];
+
+    const CL_INTRO_ITEMS = [
+      { code: "CL1", isSpecial: true },
+      { code: "CL2", isSpecial: true },
+      { code: "CL3", isSpecial: true },
+      { code: "CL4", isSpecial: false },
+      { code: "CL5", isSpecial: false },
+      { code: "CL6", isSpecial: false },
+      { code: "CL7", isSpecial: false },
+      { code: "CL8", isSpecial: false },
+      { code: "CL9", isSpecial: true }
+    ];
+
+    const PELE_ITEMS = [
+      { code: "CL10", isSpecial: true },
+      { code: "CL11", isSpecial: true },
+      { code: "CL12", isSpecial: false },
+      { code: "CL13", isSpecial: false }
+    ];
+
+    const JUMP_TARGETS = [
+      { id: "CL", label: "★ CL1–CL13" },
+      { id: "A", label: "Grupo A" },
+      { id: "B", label: "Grupo B" },
+      { id: "C", label: "Grupo C" },
+      { id: "D", label: "Grupo D" },
+      { id: "E", label: "Grupo E" },
+      { id: "F", label: "Grupo F" },
+      { id: "G", label: "Grupo G" },
+      { id: "H", label: "Grupo H" }
+    ];
+
+    const STORAGE_KEY = "libertadores2023_panini_dark_v1";
+
+    /* =========================================================================
+       4. ESTADO DE LA APLICACIÓN Y REFERENCIAS AL DOM
+       ========================================================================= */
+    const state = {
+      rows: [],           // 34 bloques: CL1-CL9, The King Pelé (CL10-CL13) + 32 clubes
+      stickers: [],       // 557 figuritas planas
+      stickerMap: new Map(),
+      selected: new Set(),
+      filter: "all",      // "all" | "available" | "special" | "basica" | "selected"
+      searchRaw: "",
+      isLiveStock: false,
+      isLoading: false,
+      offerExpired: false,
+      offerTimerId: null
+    };
+
+    const dom = {
+      offerBanner: document.getElementById("offer-banner"),
+      offerTitle: document.getElementById("offer-title"),
+      offerEndDate: document.getElementById("offer-end-date"),
+      offerCountdownLabel: document.getElementById("offer-countdown-label"),
+      offerCountdownWrap: document.getElementById("offer-countdown-wrap"),
+      offerExpiredBadge: document.getElementById("offer-expired-badge"),
+      cdDays: document.getElementById("cd-days"),
+      cdHours: document.getElementById("cd-hours"),
+      cdMinutes: document.getElementById("cd-minutes"),
+      cdSeconds: document.getElementById("cd-seconds"),
+      albumTitle: document.getElementById("album-title"),
+      stockSourceBadge: document.getElementById("stock-source-badge"),
+      stockAvailableText: document.getElementById("stock-available-text"),
+      stockOutText: document.getElementById("stock-out-text"),
+      lastUpdatedLabel: document.getElementById("last-updated-label"),
+      reloadStockBtn: document.getElementById("reload-stock-btn"),
+      reloadIcon: document.getElementById("reload-icon"),
+      jumpBar: document.getElementById("jump-bar"),
+      loadingBanner: document.getElementById("loading-banner"),
+      errorBanner: document.getElementById("error-banner"),
+      errorDetail: document.getElementById("error-detail"),
+      retryLoadBtn: document.getElementById("retry-load-btn"),
+      searchPasteInput: document.getElementById("search-paste-input"),
+      clearInputBtn: document.getElementById("clear-input-btn"),
+      markListBtn: document.getElementById("mark-list-btn"),
+      pasteFeedback: document.getElementById("paste-feedback"),
+      pasteFeedbackBody: document.getElementById("paste-feedback-body"),
+      closeFeedbackBtn: document.getElementById("close-feedback-btn"),
+      filterPills: document.getElementById("filter-pills"),
+      rowsContainer: document.getElementById("rows-container"),
+      emptyState: document.getElementById("empty-state"),
+      resetFiltersBtn: document.getElementById("reset-filters-btn"),
+      openDetailBtn: document.getElementById("open-detail-btn"),
+      stickyCount: document.getElementById("sticky-count"),
+      stickySubtotal: document.getElementById("sticky-subtotal"),
+      stickyDiscountPill: document.getElementById("sticky-discount-pill"),
+      stickyTotal: document.getElementById("sticky-total"),
+      clearSelectionBtn: document.getElementById("clear-selection-btn"),
+      whatsappBtn: document.getElementById("whatsapp-btn"),
+      detailModal: document.getElementById("detail-modal"),
+      closeDetailBtn: document.getElementById("close-detail-btn"),
+      modalCountLabel: document.getElementById("modal-count-label"),
+      modalBody: document.getElementById("modal-body"),
+      modalSubtotal: document.getElementById("modal-subtotal"),
+      modalDiscountRow: document.getElementById("modal-discount-row"),
+      modalDiscountLabel: document.getElementById("modal-discount-label"),
+      modalDiscount: document.getElementById("modal-discount"),
+      modalTotal: document.getElementById("modal-total"),
+      copyOrderBtn: document.getElementById("copy-order-btn"),
+      modalWhatsappBtn: document.getElementById("modal-whatsapp-btn"),
+      confirmClearModal: document.getElementById("confirm-clear-modal"),
+      cancelClearBtn: document.getElementById("cancel-clear-btn"),
+      confirmClearBtn: document.getElementById("confirm-clear-btn"),
+      toast: document.getElementById("toast"),
+      toastContent: document.getElementById("toast-content")
+    };
+
+    let toastTimer = null;
+
+    /* =========================================================================
+       5. UTILIDADES, NORMALIZADOR Y CONSTRUCCIÓN DEL ÁLBUM (557 FIGURITAS)
+       ========================================================================= */
+    function formatMoney(amount) {
+      return `${CONFIG.moneda} ${Number(amount).toFixed(2)}`;
+    }
+
+    function normalizeText(value) {
+      return String(value || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .trim();
+    }
+
+    /**
+     * Normalizador flexible de códigos de Copa Libertadores 2023:
+     * Acepta: "CL1", "CL01", "CL 1", "CL-13", "1", "01", "001", "544"
+     */
+    function normalizeAlbumCode(raw) {
+      if (!raw) return null;
+      const cleaned = String(raw)
+        .toUpperCase()
+        .trim()
+        .replace(/[\s\-_#]+/g, "");
+
+      if (!cleaned) return null;
+
+      const clMatch = cleaned.match(/^CL0*(\d{1,2})$/);
+      if (clMatch) {
+        const n = parseInt(clMatch[1], 10);
+        if (n >= 1 && n <= 13) return `CL${n}`;
+        return null;
+      }
+
+      const numMatch = cleaned.match(/^0*(\d{1,3})$/);
+      if (numMatch) {
+        const n = parseInt(numMatch[1], 10);
+        if (n >= 1 && n <= 544) return String(n);
+      }
+
+      return null;
+    }
+
+    /**
+     * Construye las 34 secciones (557 figuritas exactas).
+     * En demoMode = true, el stock es 100% DETERMINÍSTICO (sin Math.random) para que nunca varíe al recargar.
+     */
+    function buildBaseAlbum(demoMode = true) {
+      const rows = [];
+      const stickers = [];
+      const stickerMap = new Map();
+      let idx = 0;
+
+      // 1) Sección CL1–CL9 (Copa Libertadores Intro)
+      const clIntroList = CL_INTRO_ITEMS.map((entry, i) => {
+        idx++;
+        const demoStock = demoMode ? ((idx * 7 + 2) % 4 === 0 ? 0 : (idx % 3) + 1) : 0;
+        const item = {
+          code: entry.code,
+          shortLabel: entry.code,
+          rowId: "CL-INTRO",
+          teamName: "Copa Libertadores (CL1–CL9)",
+          groupId: "CL",
+          isSpecial: entry.isSpecial,
+          price: entry.isSpecial ? CONFIG.precioEspecial : CONFIG.precioNormal,
+          stock: demoStock,
+          available: demoStock > 0,
+          order: idx
+        };
+        stickers.push(item);
+        stickerMap.set(item.code, item);
+        return item;
+      });
+
+      rows.push({
+        id: "CL-INTRO",
+        groupId: "CL",
+        badge: "★",
+        title: "Copa Libertadores",
+        subtitle: "Intro CL1 al CL9 (9)",
+        rangeLabel: "CL1–CL9",
+        isLastInGroup: false,
+        items: clIntroList
+      });
+
+      // 2) Sección The King Pelé (CL10–CL13)
+      const peleList = PELE_ITEMS.map((entry) => {
+        idx++;
+        const demoStock = demoMode ? ((idx * 5 + 1) % 4 === 0 ? 0 : (idx % 3) + 1) : 0;
+        const item = {
+          code: entry.code,
+          shortLabel: entry.code,
+          rowId: "THE-KING-PELE",
+          teamName: "The King Pelé",
+          groupId: "CL",
+          isSpecial: entry.isSpecial,
+          price: entry.isSpecial ? CONFIG.precioEspecial : CONFIG.precioNormal,
+          stock: demoStock,
+          available: demoStock > 0,
+          order: idx
+        };
+        stickers.push(item);
+        stickerMap.set(item.code, item);
+        return item;
+      });
+
+      rows.push({
+        id: "THE-KING-PELE",
+        groupId: "CL",
+        badge: "👑",
+        title: "The King Pelé",
+        subtitle: "Homenaje CL10 al CL13 (4)",
+        rangeLabel: "CL10–CL13",
+        isLastInGroup: true,
+        items: peleList
+      });
+
+      // 3) 32 Equipos (17 figuritas cada uno: offset 0 y offset 7 son Especiales)
+      TEAMS_2023.forEach((team) => {
+        const end = team.start + 16;
+        const items = [];
+        for (let offset = 0; offset < 17; offset++) {
+          idx++;
+          const num = team.start + offset;
+          const code = String(num);
+          const isSpecial = offset === 0 || offset === 7;
+          const demoStock = demoMode
+            ? ((idx * 11 + offset * 3) % 5 === 0 ? 0 : ((idx + offset) % 4) + 1)
+            : 0;
+
+          const item = {
+            code,
+            shortLabel: code,
+            rowId: `TEAM-${team.start}`,
+            teamName: team.name,
+            groupId: team.groupId,
+            isSpecial,
+            price: isSpecial ? CONFIG.precioEspecial : CONFIG.precioNormal,
+            stock: demoStock,
+            available: demoStock > 0,
+            order: idx
+          };
+          stickers.push(item);
+          stickerMap.set(code, item);
+          items.push(item);
+        }
+
+        rows.push({
+          id: `TEAM-${team.start}`,
+          groupId: team.groupId,
+          badge: team.groupId,
+          title: team.name,
+          subtitle: `N° ${team.start} al ${end} (17)`,
+          rangeLabel: `${team.start}–${team.start + 9} / ${team.start + 10}–${end}`,
+          isLastInGroup: Boolean(team.isLastInGroup),
+          items
+        });
+      });
+
+      return { rows, stickers, stickerMap };
+    }
+
+    function showToast(message) {
+      dom.toastContent.textContent = message;
+      dom.toast.classList.remove("opacity-0");
+      dom.toast.classList.add("opacity-100");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        dom.toast.classList.remove("opacity-100");
+        dom.toast.classList.add("opacity-0");
+      }, 2400);
+    }
+
+    function saveSelection() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(state.selected)));
+      } catch (err) {
+        // Ignorar si localStorage no está disponible
+      }
+    }
+
+    function restoreSelection() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed)) return;
+        parsed.forEach((code) => {
+          const item = state.stickerMap.get(code);
+          if (item && item.available) state.selected.add(code);
+        });
+      } catch (err) {
+        // Ignorar errores de almacenamiento
+      }
+    }
+
+    function pruneUnavailableSelection() {
+      let removed = 0;
+      state.selected.forEach((code) => {
+        const item = state.stickerMap.get(code);
+        if (!item || !item.available) {
+          state.selected.delete(code);
+          removed++;
+        }
+      });
+      if (removed > 0) {
+        saveSelection();
+        showToast(`Se quitaron ${removed} figurita(s) agotadas de tu selección`);
+      }
+    }
+
+    /* =========================================================================
+       6. PARSER CSV ROBUSTO Y CONEXIÓN EN VIVO A GOOGLE SHEETS
+       ========================================================================= */
+    function detectDelimiter(csvText) {
+      const firstLine = csvText.split(/\r?\n/).find((l) => l.trim().length > 0) || "";
+      let inQuotes = false;
+      let commas = 0;
+      let semicolons = 0;
+      for (let i = 0; i < firstLine.length; i++) {
+        const ch = firstLine[i];
+        if (ch === '"') inQuotes = !inQuotes;
+        else if (!inQuotes) {
+          if (ch === ",") commas++;
+          else if (ch === ";") semicolons++;
+        }
+      }
+      return semicolons > commas ? ";" : ",";
+    }
+
+    function parseCsv(csvText) {
+      const cleanText = csvText.replace(/^\uFEFF/, "");
+      const delimiter = detectDelimiter(cleanText);
+      const rows = [];
+      let currentRow = [];
+      let currentField = "";
+      let inQuotes = false;
+
+      for (let i = 0; i < cleanText.length; i++) {
+        const ch = cleanText[i];
+        const next = cleanText[i + 1];
+
+        if (inQuotes) {
+          if (ch === '"' && next === '"') {
+            currentField += '"';
+            i++;
+          } else if (ch === '"') {
+            inQuotes = false;
+          } else {
+            currentField += ch;
+          }
+        } else {
+          if (ch === '"') {
+            inQuotes = true;
+          } else if (ch === delimiter) {
+            currentRow.push(currentField.trim());
+            currentField = "";
+          } else if (ch === "\r" && next === "\n") {
+            currentRow.push(currentField.trim());
+            rows.push(currentRow);
+            currentRow = [];
+            currentField = "";
+            i++;
+          } else if (ch === "\n" || ch === "\r") {
+            currentRow.push(currentField.trim());
+            rows.push(currentRow);
+            currentRow = [];
+            currentField = "";
+          } else {
+            currentField += ch;
+          }
+        }
+      }
+
+      if (currentField.length > 0 || currentRow.length > 0) {
+        currentRow.push(currentField.trim());
+        rows.push(currentRow);
+      }
+
+      return rows.filter((row) => row.some((cell) => cell !== ""));
+    }
+
+    function parsePrice(rawValue, isSpecial) {
+      const cleaned = String(rawValue || "")
+        .replace(/[^\d.,-]/g, "")
+        .replace(",", ".");
+      const parsed = parseFloat(cleaned);
+      if (Number.isFinite(parsed) && parsed > 0) return parsed;
+      return isSpecial ? CONFIG.precioEspecial : CONFIG.precioNormal;
+    }
+
+    function parseStock(rawValue) {
+      const norm = normalizeText(rawValue);
+      if (!norm) return 0;
+      if (["si", "yes", "true", "disponible", "ok", "x", "hay"].includes(norm)) return 1;
+      if (["no", "false", "agotada", "agotado", "sin stock", "-"].includes(norm)) return 0;
+      const numeric = parseInt(norm.replace(/[^\d-]/g, ""), 10);
+      return Number.isFinite(numeric) && numeric > 0 ? numeric : 0;
+    }
+
+    function updateStockSourceBadge(isLive) {
+      state.isLiveStock = isLive;
+      if (isLive) {
+        dom.stockSourceBadge.className =
+          "inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-bold bg-emerald-400/15 text-emerald-300 border border-emerald-400/40";
+        dom.stockSourceBadge.innerHTML =
+          '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>Stock en vivo (Google Sheets)';
+      } else {
+        dom.stockSourceBadge.className =
+          "inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-bold bg-amber-400/15 text-amber-300 border border-amber-400/40";
+        dom.stockSourceBadge.innerHTML =
+          '<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>Modo demostración';
+      }
+    }
+
+    function applyCsvToAlbum(csvRows) {
+      if (!csvRows || csvRows.length < 2) {
+        throw new Error("La hoja CSV está vacía o no contiene filas de datos.");
+      }
+
+      const headers = csvRows[0].map((h) => normalizeText(h));
+      const idxCode = headers.findIndex((h) =>
+        ["n", "nro", "num", "numero", "codigo", "code", "figurita", "figura", "id"].includes(h)
+      );
+      const idxTipo = headers.findIndex((h) =>
+        ["tipo", "categoria", "clase", "especial"].includes(h)
+      );
+      const idxPrecio = headers.findIndex((h) =>
+        ["precio", "valor", "costo", "price"].includes(h)
+      );
+      const idxStock = headers.findIndex((h) =>
+        ["stock", "cantidad", "cant", "disponible", "estado", "qty"].includes(h)
+      );
+
+      if (idxCode === -1) {
+        throw new Error('No se encontró la columna "N" (o "codigo" / "numero") en la fila 1 de tu Google Sheet.');
+      }
+
+      const base = buildBaseAlbum(false);
+      let matched = 0;
+
+      for (let r = 1; r < csvRows.length; r++) {
+        const row = csvRows[r];
+        const code = normalizeAlbumCode(row[idxCode]);
+        if (!code) continue;
+
+        const item = base.stickerMap.get(code);
+        if (!item) continue;
+
+        const rawTipo = idxTipo !== -1 ? normalizeText(row[idxTipo]) : "";
+        let isSpecial = item.isSpecial;
+        if (rawTipo) {
+          if (
+            rawTipo.includes("esp") ||
+            rawTipo.includes("dorad") ||
+            rawTipo.includes("holo") ||
+            rawTipo.includes("brill") ||
+            rawTipo.includes("escud")
+          ) {
+            isSpecial = true;
+          } else if (rawTipo.includes("bas") || rawTipo.includes("norm") || rawTipo.includes("comun")) {
+            isSpecial = false;
+          }
+        }
+
+        const price = parsePrice(idxPrecio !== -1 ? row[idxPrecio] : "", isSpecial);
+        const stock = idxStock !== -1 ? parseStock(row[idxStock]) : 1;
+
+        item.isSpecial = isSpecial;
+        item.price = price;
+        item.stock = stock;
+        item.available = stock > 0;
+        matched++;
+      }
+
+      if (matched === 0) {
+        throw new Error("No se encontraron códigos válidos de Copa Libertadores 2023 (ej: CL1, CL10, 1, 18, 544).");
+      }
+
+      return base;
+    }
+
+    async function loadStock(isManualReload = false) {
+      const url = String(CONFIG.sheetCsvUrl || "").trim();
+      dom.errorBanner.classList.add("hidden");
+
+      if (!url) {
+        const demo = buildBaseAlbum(true);
+        state.rows = demo.rows;
+        state.stickers = demo.stickers;
+        state.stickerMap = demo.stickerMap;
+        updateStockSourceBadge(false);
+        if (!isManualReload) restoreSelection();
+        pruneUnavailableSelection();
+        renderAll();
+        if (isManualReload) showToast("Modo demostración activo (stock fijo)");
+        return;
+      }
+
+      state.isLoading = true;
+      dom.loadingBanner.classList.remove("hidden");
+      dom.reloadIcon.classList.add("animate-spin");
+      dom.reloadStockBtn.disabled = true;
+
+      try {
+        const sep = url.includes("?") ? "&" : "?";
+        const response = await fetch(`${url}${sep}_t=${Date.now()}`, { cache: "no-store" });
+        if (!response.ok) throw new Error(`El servidor respondió con código ${response.status}.`);
+
+        const csvText = await response.text();
+        if (csvText.trim().startsWith("<!DOCTYPE") || csvText.trim().startsWith("<html")) {
+          throw new Error("El enlace devolvió HTML en lugar de CSV. Usa Archivo → Compartir → Publicar en la web → CSV.");
+        }
+
+        const parsedRows = parseCsv(csvText);
+        const liveData = applyCsvToAlbum(parsedRows);
+
+        state.rows = liveData.rows;
+        state.stickers = liveData.stickers;
+        state.stickerMap = liveData.stickerMap;
+        updateStockSourceBadge(true);
+
+        if (!isManualReload) restoreSelection();
+        pruneUnavailableSelection();
+
+        const now = new Date();
+        dom.lastUpdatedLabel.textContent = `· Act. ${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+        dom.lastUpdatedLabel.classList.remove("hidden");
+
+        renderAll();
+        if (isManualReload) showToast("Stock actualizado en vivo");
+      } catch (err) {
+        dom.errorDetail.textContent =
+          err && err.message ? err.message : "Verifica que tu hoja esté publicada como CSV.";
+        dom.errorBanner.classList.remove("hidden");
+
+        if (state.stickers.length === 0) {
+          const demo = buildBaseAlbum(true);
+          state.rows = demo.rows;
+          state.stickers = demo.stickers;
+          state.stickerMap = demo.stickerMap;
+          updateStockSourceBadge(false);
+          restoreSelection();
+          pruneUnavailableSelection();
+          renderAll();
+        }
+      } finally {
+        state.isLoading = false;
+        dom.loadingBanner.classList.add("hidden");
+        dom.reloadIcon.classList.remove("animate-spin");
+        dom.reloadStockBtn.disabled = false;
+      }
+    }
+
+    /* =========================================================================
+       7. BANNER DE OFERTA, CONTADOR REGRESIVO Y RESUMEN DE WHATSAPP
+       ========================================================================= */
+    function parseOfferEndDate() {
+      if (!CONFIG.ofertaFin) return null;
+      const d = new Date(CONFIG.ofertaFin);
+      return Number.isNaN(d.getTime()) ? null : d;
+    }
+
+    function formatOfferEndDate(date) {
+      const meses = [
+        "enero", "febrero", "marzo", "abril", "mayo", "junio",
+        "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"
+      ];
+      return `Termina el ${date.getDate()} de ${meses[date.getMonth()]} de ${date.getFullYear()} a las ${String(date.getHours()).padStart(2, "0")}:${String(date.getMinutes()).padStart(2, "0")}`;
+    }
+
+    function getActiveDiscountPercent() {
+      const configured = Number(CONFIG.descuentoPorcentaje);
+      if (!Number.isFinite(configured) || configured <= 0) return 0;
+      if (state.offerExpired) return 0;
+      return configured;
+    }
+
+    function applyExpiredOfferUI() {
+      dom.offerBanner.classList.remove("from-black", "via-pitch-900", "to-emerald-950/90", "border-amber-400/40");
+      dom.offerBanner.classList.add("from-zinc-950", "via-zinc-900", "to-zinc-900", "border-zinc-700");
+      dom.offerTitle.textContent = "Oferta finalizada";
+      dom.offerTitle.classList.remove("text-amber-300");
+      dom.offerTitle.classList.add("text-zinc-400");
+      dom.offerEndDate.textContent = "El período promocional ha concluido.";
+      dom.offerCountdownLabel.classList.add("hidden");
+      dom.offerCountdownWrap.classList.add("hidden");
+      dom.offerExpiredBadge.classList.remove("hidden");
+    }
+
+    function updateOfferCountdown() {
+      const configured = Number(CONFIG.descuentoPorcentaje);
+      const endDate = parseOfferEndDate();
+      if (!Number.isFinite(configured) || configured <= 0 || !endDate) {
+        dom.offerBanner.classList.add("hidden");
+        return;
+      }
+
+      const diffMs = endDate.getTime() - Date.now();
+      if (diffMs <= 0) {
+        const wasActive = !state.offerExpired;
+        state.offerExpired = true;
+        applyExpiredOfferUI();
+        if (state.offerTimerId) {
+          clearInterval(state.offerTimerId);
+          state.offerTimerId = null;
+        }
+        if (wasActive) {
+          renderStickyBar();
+          if (!dom.detailModal.classList.contains("hidden")) renderDetailModal();
+        }
+        return;
+      }
+
+      const totalSec = Math.floor(diffMs / 1000);
+      dom.cdDays.textContent = String(Math.floor(totalSec / 86400)).padStart(2, "0");
+      dom.cdHours.textContent = String(Math.floor((totalSec % 86400) / 3600)).padStart(2, "0");
+      dom.cdMinutes.textContent = String(Math.floor((totalSec % 3600) / 60)).padStart(2, "0");
+      dom.cdSeconds.textContent = String(totalSec % 60).padStart(2, "0");
+    }
+
+    function initOfferBanner() {
+      const configured = Number(CONFIG.descuentoPorcentaje);
+      const endDate = parseOfferEndDate();
+      if (!Number.isFinite(configured) || configured <= 0 || !endDate) {
+        dom.offerBanner.classList.add("hidden");
+        return;
+      }
+      dom.offerTitle.textContent = `OFERTA "DESCUENTO ${configured}%"`;
+      dom.offerEndDate.textContent = formatOfferEndDate(endDate);
+      updateOfferCountdown();
+      if (!state.offerExpired) {
+        state.offerTimerId = setInterval(updateOfferCountdown, 1000);
+      }
+    }
+
+    function getOrderSummary() {
+      const grouped = [];
+      let totalCount = 0;
+      let subtotal = 0;
+
+      state.rows.forEach((row) => {
+        const chosen = row.items.filter((it) => state.selected.has(it.code) && it.available);
+        if (chosen.length > 0) {
+          const secSub = chosen.reduce((acc, it) => acc + it.price, 0);
+          grouped.push({
+            id: row.id,
+            groupId: row.groupId,
+            badge: row.badge,
+            title: row.title,
+            items: chosen,
+            subtotal: secSub
+          });
+          totalCount += chosen.length;
+          subtotal += secSub;
+        }
+      });
+
+      const discountPercent = getActiveDiscountPercent();
+      const discountAmount = subtotal * (discountPercent / 100);
+      const totalPrice = Math.max(0, subtotal - discountAmount);
+
+      return { grouped, totalCount, subtotal, discountPercent, discountAmount, totalPrice };
+    }
+
+    function buildWhatsAppMessage() {
+      const summary = getOrderSummary();
+      if (summary.totalCount === 0) return "";
+
+      const lines = [];
+      lines.push(`¡Hola! ⚽ Quisiera hacer un pedido para el *${CONFIG.nombreAlbum}*:`);
+      lines.push("");
+
+      summary.grouped.forEach((g) => {
+        const nums = g.items
+          .map((it) => (it.isSpecial ? `${it.code}⭐` : it.code))
+          .join(", ");
+        lines.push(`• *${g.title}:* ${nums}`);
+      });
+
+      lines.push("");
+      lines.push(`📦 *Cantidad total:* ${summary.totalCount} figuritas`);
+      lines.push(`💵 *Subtotal:* ${formatMoney(summary.subtotal)}`);
+      if (summary.discountPercent > 0) {
+        lines.push(`🏷️ *Descuento ${summary.discountPercent}%:* -${formatMoney(summary.discountAmount)}`);
+      }
+      lines.push(`💰 *Total a pagar:* ${formatMoney(summary.totalPrice)}`);
+      lines.push("");
+      lines.push("¿Me confirmas disponibilidad y forma de entrega? ¡Gracias!");
+
+      return lines.join("\n");
+    }
+
+    /* =========================================================================
+       8. RENDERIZADO DE ACCESOS RÁPIDOS, FILTROS, LISTA DEPORTIVA Y MODALES
+       ========================================================================= */
+    function renderJumpBar() {
+      dom.jumpBar.innerHTML = "";
+      JUMP_TARGETS.forEach((t) => {
+        const style = GROUP_STYLES[t.id];
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `px-2.5 py-1 rounded-lg text-[11px] font-black border transition-all active:scale-95 shrink-0 ${style.jumpBtn}`;
+        btn.textContent = t.label;
+        btn.addEventListener("click", () => {
+          const target = document.getElementById(`group-anchor-${t.id}`);
+          if (target) {
+            target.scrollIntoView({ behavior: "smooth", block: "start" });
+          } else {
+            showToast(`No hay filas visibles en "${t.label}" con el filtro actual`);
+          }
+        });
+        dom.jumpBar.appendChild(btn);
+      });
+    }
+
+    function renderHeaderStats() {
+      let availableCount = 0;
+      let outCount = 0;
+      state.stickers.forEach((it) => {
+        if (it.available) availableCount++;
+        else outCount++;
+      });
+      dom.stockAvailableText.textContent = `${availableCount} disponibles`;
+      dom.stockOutText.textContent = `${outCount} agotadas`;
+    }
+
+    function renderFilterPills() {
+      const availableCount = state.stickers.filter((s) => s.available).length;
+      const specialCount = state.stickers.filter((s) => s.isSpecial).length;
+      const basicaCount = state.stickers.length - specialCount;
+      const selectedCount = state.selected.size;
+
+      const filters = [
+        { id: "all", label: "Todas", count: state.stickers.length },
+        { id: "available", label: "Disponibles", count: availableCount },
+        { id: "special", label: "Especiales ★", count: specialCount },
+        { id: "basica", label: "Básicas", count: basicaCount },
+        { id: "selected", label: "Seleccionadas", count: selectedCount }
+      ];
+
+      dom.filterPills.innerHTML = "";
+      filters.forEach((f) => {
+        const isActive = state.filter === f.id;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = isActive
+          ? "inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-amber-400 text-black text-xs font-black transition-colors shadow-sm shadow-amber-500/20"
+          : "inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-black/70 hover:bg-zinc-800 text-emerald-200 text-xs font-semibold transition-colors border border-zinc-700";
+        btn.innerHTML = `<span>${f.label}</span><span class="px-1.5 rounded-full text-[10px] font-bold ${
+          isActive ? "bg-black text-amber-300" : "bg-zinc-800 text-amber-300"
+        }">${f.count}</span>`;
+        btn.addEventListener("click", () => {
+          state.filter = f.id;
+          renderFilterPills();
+          renderTableRows();
+        });
+        dom.filterPills.appendChild(btn);
+      });
+    }
+
+    function buildSearchMatcher(rawQuery) {
+      const q = rawQuery.trim();
+      if (!q) return null;
+
+      const multiTokens = q.split(/[,;\n]+/).map((s) => s.trim()).filter(Boolean);
+      const exactCodes = new Set();
+      if (multiTokens.length > 1) {
+        multiTokens.forEach((tok) => {
+          const norm = normalizeAlbumCode(tok);
+          if (norm) exactCodes.add(norm);
+        });
+        if (exactCodes.size > 0) return (item) => exactCodes.has(item.code);
+      }
+
+      const normExact = normalizeAlbumCode(q);
+      const qLower = normalizeText(q);
+      const qCompact = q.toUpperCase().replace(/[\s\-_]+/g, "");
+
+      return (item) => {
+        if (normExact && item.code === normExact) return true;
+        if (item.code.includes(qCompact)) return true;
+        if (normalizeText(item.teamName).includes(qLower)) return true;
+        if (qLower.length === 1 && item.groupId.toLowerCase() === qLower) return true;
+        return false;
+      };
+    }
+
+    /**
+     * Genera cada botón de figurita (mínimo 54px de alto) en paleta deportiva oscura:
+     * fondo negro/grafito, textos dorados (especiales) y verde claro (básicas / seleccionadas).
+     */
+    function createStickerCell(item, isVisibleByFilter) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.dataset.code = item.code;
+
+      const tipoLabel = item.isSpecial ? "Especial" : "Básica";
+      const stockLabel = item.available ? `Stock: ${item.stock}` : "Agotada";
+      const priceText = formatMoney(item.price);
+      btn.title = `${item.code} (${item.teamName}) · ${tipoLabel} · ${priceText} · ${stockLabel}`;
+
+      const baseSize =
+        "w-full min-h-[54px] px-1 py-1.5 rounded-xl flex flex-col items-center justify-center leading-tight select-none transition-all";
+
+      if (!isVisibleByFilter) {
+        btn.disabled = true;
+        btn.className = `${baseSize} border border-dashed border-zinc-800 bg-transparent text-zinc-700 opacity-35 cursor-default`;
+        btn.innerHTML = `
+          <span class="text-xs font-semibold">${item.shortLabel}</span>
+          <span class="text-[10px] mt-0.5">—</span>
+        `;
+        return btn;
+      }
+
+      const isSelected = state.selected.has(item.code);
+
+      if (!item.available) {
+        // Estado: AGOTADA
+        btn.disabled = true;
+        btn.className = `${baseSize} relative bg-black/75 border border-zinc-800/90 text-zinc-600 cursor-not-allowed opacity-70`;
+        btn.setAttribute("aria-label", `${item.code} agotada`);
+        btn.innerHTML = `
+          <span class="text-sm font-bold line-through">${item.shortLabel}</span>
+          <span class="text-[10px] font-bold text-zinc-600 mt-0.5">Agot.</span>
+        `;
+      } else if (isSelected) {
+        // Estado: SELECCIONADA (verde neón claro con texto negro de máximo contraste)
+        btn.className = `${baseSize} relative bg-emerald-400 hover:bg-emerald-300 active:scale-95 border-2 border-emerald-200 text-black shadow-md shadow-emerald-500/25`;
+        btn.setAttribute("aria-pressed", "true");
+        btn.setAttribute("aria-label", `${item.code} seleccionada, ${priceText}`);
+        btn.innerHTML = `
+          ${item.isSpecial ? '<span class="absolute top-1 right-1 text-[9px] leading-none text-black" aria-hidden="true">★</span>' : ""}
+          <span class="text-sm sm:text-base font-black tracking-tight">${item.shortLabel}</span>
+          <span class="text-[10px] sm:text-[11px] font-extrabold text-emerald-950 mt-0.5 whitespace-nowrap">${priceText}</span>
+        `;
+      } else if (item.isSpecial) {
+        // Estado: DISPONIBLE ESPECIAL (fondo negro dorado + borde dorado brillante)
+        btn.className = `${baseSize} relative bg-gradient-to-b from-amber-950/75 to-black hover:from-amber-900/80 hover:border-amber-300 active:scale-95 border-2 border-amber-400/90 text-amber-300 shadow-sm shadow-amber-500/10`;
+        btn.setAttribute("aria-pressed", "false");
+        btn.setAttribute("aria-label", `${item.code} especial disponible, ${priceText}`);
+        btn.innerHTML = `
+          <span class="absolute top-1 right-1 text-[9px] leading-none text-amber-300" aria-hidden="true">★</span>
+          <span class="text-sm sm:text-base font-black tracking-tight text-amber-300">${item.shortLabel}</span>
+          <span class="text-[10px] sm:text-[11px] font-extrabold text-amber-200/90 mt-0.5 whitespace-nowrap">${priceText}</span>
+        `;
+      } else {
+        // Estado: DISPONIBLE BÁSICA (fondo oscuro deportivo + número verde claro + precio dorado suave)
+        btn.className = `${baseSize} relative bg-pitch-850 hover:bg-pitch-800 hover:border-emerald-400 active:scale-95 border border-zinc-700/90 text-emerald-300`;
+        btn.setAttribute("aria-pressed", "false");
+        btn.setAttribute("aria-label", `${item.code} disponible, ${priceText}`);
+        btn.innerHTML = `
+          <span class="text-sm sm:text-base font-extrabold tracking-tight text-emerald-300">${item.shortLabel}</span>
+          <span class="text-[10px] sm:text-[11px] font-semibold text-amber-300/85 mt-0.5 whitespace-nowrap">${priceText}</span>
+        `;
+      }
+
+      if (item.available) {
+        btn.addEventListener("click", () => toggleSticker(item.code));
+      }
+
+      return btn;
+    }
+
+    /**
+     * Renderiza las 34 secciones (CL1–CL9, The King Pelé y 32 clubes).
+     * - Si la sección tiene <= 10 figuritas: 1 sola fila.
+     * - Si tiene 17 figuritas (clubes): 2 filas exactas (10 arriba + 7 abajo).
+     */
+    function renderTableRows() {
+      dom.rowsContainer.innerHTML = "";
+      const searchMatcher = buildSearchMatcher(state.searchRaw);
+      const fragment = document.createDocumentFragment();
+
+      let visibleRowsCount = 0;
+      const anchoredGroups = new Set();
+
+      state.rows.forEach((row) => {
+        const itemVisibility = row.items.map((item) => {
+          const isSel = state.selected.has(item.code);
+          if (state.filter === "available" && !item.available) return false;
+          if (state.filter === "special" && !item.isSpecial) return false;
+          if (state.filter === "basica" && item.isSpecial) return false;
+          if (state.filter === "selected" && !isSel) return false;
+          if (searchMatcher && !searchMatcher(item)) return false;
+          return true;
+        });
+
+        if (!itemVisibility.some(Boolean)) return;
+        visibleRowsCount++;
+
+        const gStyle = GROUP_STYLES[row.groupId];
+        const selInRow = row.items.filter((it) => state.selected.has(it.code)).length;
+        const bottomDivider = row.isLastInGroup ? "border-b-4 border-b-black" : "";
+
+        const rowEl = document.createElement("div");
+        rowEl.className = `scroll-mt-32 border-l-4 ${gStyle.borderLeft} ${gStyle.rowTint} ${bottomDivider} flex flex-col min-[680px]:flex-row min-[680px]:items-stretch`;
+
+        if (!anchoredGroups.has(row.groupId)) {
+          anchoredGroups.add(row.groupId);
+          rowEl.id = `group-anchor-${row.groupId}`;
+        }
+
+        // Columna izquierda (o franja superior en celular) con Grupo + Nombre del Equipo
+        const metaEl = document.createElement("div");
+        metaEl.className = `px-3 py-2.5 min-[680px]:py-3 min-[680px]:w-[196px] shrink-0 flex items-center justify-between min-[680px]:flex-col min-[680px]:items-start min-[680px]:justify-center gap-2 border-b min-[680px]:border-b-0 min-[680px]:border-r border-zinc-800/90 ${gStyle.stickyTint}`;
+
+        metaEl.innerHTML = `
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-8 h-8 rounded-xl flex items-center justify-center font-black text-sm shrink-0 shadow-sm ${gStyle.badgeBg}" title="${
+              row.groupId === "CL" ? "Sección Especial CL" : "Grupo " + row.groupId
+            }">
+              ${row.badge}
+            </span>
+            <div class="min-w-0">
+              <div class="text-sm font-black text-amber-300 leading-tight tracking-tight">${row.title}</div>
+              <div class="text-[11px] text-emerald-200/80 font-medium truncate mt-0.5">${row.subtitle}</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5 min-[680px]:w-full min-[680px]:justify-between shrink-0">
+            <span class="min-[680px]:hidden text-[10px] font-bold text-amber-300/90 bg-black/70 border border-zinc-700 px-2 py-0.5 rounded-md">
+              ${row.rangeLabel}
+            </span>
+            ${
+              selInRow > 0
+                ? `<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-emerald-400 text-black text-[10px] font-black shadow-xs">${selInRow} selec.</span>`
+                : `<span class="hidden min-[680px]:inline-block text-[10px] font-semibold text-zinc-400">${row.rangeLabel}</span>`
+            }
+          </div>
+        `;
+
+        // Contenedor de filas de botones (máximo 10 por fila)
+        const gridsScrollWrap = document.createElement("div");
+        gridsScrollWrap.className = "flex-1 overflow-x-auto p-2 sm:p-2.5";
+
+        const isShortSection = row.items.length <= 10;
+        const rowsWrap = document.createElement("div");
+        rowsWrap.className = isShortSection
+          ? "space-y-1.5 min-w-0"
+          : "space-y-1.5 min-w-[540px] min-[680px]:min-w-0";
+
+        const chunkSize = 10;
+        for (let start = 0; start < row.items.length; start += chunkSize) {
+          const end = Math.min(start + chunkSize, row.items.length);
+          const gridRow = document.createElement("div");
+          gridRow.className = isShortSection
+            ? "grid grid-cols-[repeat(auto-fit,minmax(56px,1fr))] sm:grid-cols-[repeat(10,minmax(52px,1fr))] gap-1.5"
+            : "grid grid-cols-[repeat(10,minmax(52px,1fr))] gap-1.5";
+
+          for (let i = start; i < end; i++) {
+            gridRow.appendChild(createStickerCell(row.items[i], itemVisibility[i]));
+          }
+          rowsWrap.appendChild(gridRow);
+        }
+
+        gridsScrollWrap.appendChild(rowsWrap);
+        rowEl.appendChild(metaEl);
+        rowEl.appendChild(gridsScrollWrap);
+        fragment.appendChild(rowEl);
+      });
+
+      dom.rowsContainer.appendChild(fragment);
+      dom.emptyState.classList.toggle("hidden", visibleRowsCount > 0);
+    }
+
+    function renderStickyBar() {
+      const summary = getOrderSummary();
+      dom.stickyCount.textContent = summary.totalCount;
+      dom.stickySubtotal.textContent = formatMoney(summary.subtotal);
+
+      if (summary.discountPercent > 0) {
+        dom.stickyDiscountPill.textContent = `Descuento ${summary.discountPercent}% (-${formatMoney(summary.discountAmount)})`;
+        dom.stickyDiscountPill.classList.remove("hidden");
+        dom.stickySubtotal.classList.add("line-through");
+      } else {
+        dom.stickyDiscountPill.classList.add("hidden");
+        dom.stickySubtotal.classList.remove("line-through");
+      }
+
+      dom.stickyTotal.textContent = formatMoney(summary.totalPrice);
+      dom.clearSelectionBtn.disabled = summary.totalCount === 0;
+    }
+
+    function renderDetailModal() {
+      const summary = getOrderSummary();
+      dom.modalCountLabel.textContent = `${summary.totalCount} ${
+        summary.totalCount === 1 ? "figurita seleccionada" : "figuritas seleccionadas"
+      }`;
+      dom.modalSubtotal.textContent = formatMoney(summary.subtotal);
+
+      if (summary.discountPercent > 0) {
+        dom.modalDiscountLabel.textContent = `Descuento (${summary.discountPercent}%)`;
+        dom.modalDiscount.textContent = `-${formatMoney(summary.discountAmount)}`;
+        dom.modalDiscountRow.classList.remove("hidden");
+      } else {
+        dom.modalDiscountRow.classList.add("hidden");
+      }
+      dom.modalTotal.textContent = formatMoney(summary.totalPrice);
+
+      if (summary.totalCount === 0) {
+        dom.modalBody.innerHTML = `
+          <div class="text-center py-10 text-zinc-400 text-sm">
+            Todavía no has marcado ninguna figurita.<br/>
+            Toca los números en la lista o pega tus faltantes arriba.
+          </div>
+        `;
+        return;
+      }
+
+      dom.modalBody.innerHTML = summary.grouped
+        .map((g) => {
+          const gStyle = GROUP_STYLES[g.groupId];
+          return `
+          <div class="bg-pitch-900 rounded-xl border border-zinc-800 p-3 space-y-2">
+            <div class="flex items-center justify-between text-xs font-extrabold text-amber-300">
+              <span class="flex items-center gap-1.5 min-w-0">
+                <span class="w-5 h-5 rounded flex items-center justify-center text-[10px] font-black shrink-0 ${gStyle.badgeBg}">${g.badge}</span>
+                <span class="truncate">${g.title} (${g.items.length})</span>
+              </span>
+              <span class="text-emerald-300 shrink-0 ml-2">${formatMoney(g.subtotal)}</span>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              ${g.items
+                .map(
+                  (it) => `
+                <button
+                  type="button"
+                  data-remove-code="${it.code}"
+                  title="Quitar ${it.code}"
+                  class="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-xs font-bold transition-colors ${
+                    it.isSpecial
+                      ? "bg-amber-950/80 hover:bg-rose-900 hover:text-white text-amber-300 border border-amber-400/60"
+                      : "bg-pitch-850 hover:bg-rose-900 hover:text-white text-emerald-300 border border-zinc-700"
+                  }"
+                >
+                  <span>${it.isSpecial ? "★" : ""}${it.code}</span>
+                  <span class="text-[10px] font-semibold opacity-80">(${formatMoney(it.price)})</span>
+                  <span class="text-[10px] opacity-60">×</span>
+                </button>`
+                )
+                .join("")}
+            </div>
+          </div>`;
+        })
+        .join("");
+
+      dom.modalBody.querySelectorAll("[data-remove-code]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.selected.delete(btn.dataset.removeCode);
+          saveSelection();
+          renderAll();
+          renderDetailModal();
+        });
+      });
+    }
+
+    function renderAll() {
+      renderHeaderStats();
+      renderFilterPills();
+      renderTableRows();
+      renderStickyBar();
+    }
+
+    function toggleSticker(code) {
+      const item = state.stickerMap.get(code);
+      if (!item || !item.available) return;
+
+      if (state.selected.has(code)) {
+        state.selected.delete(code);
+      } else {
+        state.selected.add(code);
+      }
+
+      saveSelection();
+      renderFilterPills();
+      renderTableRows();
+      renderStickyBar();
+    }
+
+    function handleMarkList() {
+      const raw = dom.searchPasteInput.value.trim();
+      if (!raw) {
+        showToast("Escribe o pega tu lista (ej: CL1, CL10, 18, 222, 409)");
+        dom.searchPasteInput.focus();
+        return;
+      }
+
+      const tokenMatches = raw.match(/(?:CL[\s\-_]?\d{1,2}|\b\d{1,3}\b|[A-Za-z0-9\-_]+)/gi);
+      if (!tokenMatches || tokenMatches.length === 0) {
+        showToast("No encontramos códigos válidos en el texto");
+        return;
+      }
+
+      const newlyMarked = [];
+      const alreadySelected = [];
+      const outOfStock = [];
+      const notFound = [];
+      const seenCodes = new Set();
+
+      tokenMatches.forEach((tok) => {
+        const cleanTok = tok.trim();
+        if (!cleanTok) return;
+        const code = normalizeAlbumCode(cleanTok);
+
+        if (!code) {
+          if (/[0-9]/.test(cleanTok)) {
+            notFound.push(cleanTok.toUpperCase());
+          }
+          return;
+        }
+
+        if (seenCodes.has(code)) return;
+        seenCodes.add(code);
+
+        const item = state.stickerMap.get(code);
+        if (!item) {
+          notFound.push(cleanTok.toUpperCase());
+        } else if (!item.available) {
+          outOfStock.push(code);
+        } else if (state.selected.has(code)) {
+          alreadySelected.push(code);
+        } else {
+          state.selected.add(code);
+          newlyMarked.push(code);
+        }
+      });
+
+      saveSelection();
+      state.searchRaw = "";
+      dom.searchPasteInput.value = "";
+      dom.clearInputBtn.classList.add("hidden");
+      renderAll();
+
+      const lines = [];
+      if (newlyMarked.length > 0) {
+        lines.push(`<p class="text-emerald-300"><strong class="font-bold">✓ Marcadas (${newlyMarked.length}):</strong> ${newlyMarked.join(", ")}</p>`);
+      }
+      if (alreadySelected.length > 0) {
+        lines.push(`<p class="text-amber-300"><strong class="font-bold">• Ya seleccionadas (${alreadySelected.length}):</strong> ${alreadySelected.join(", ")}</p>`);
+      }
+      if (outOfStock.length > 0) {
+        lines.push(`<p class="text-rose-400"><strong class="font-bold">✕ Agotadas (${outOfStock.length}):</strong> ${outOfStock.join(", ")}</p>`);
+      }
+      if (notFound.length > 0) {
+        lines.push(`<p class="text-zinc-400"><strong class="font-bold">? No encontradas (${notFound.length}):</strong> ${notFound.join(", ")}</p>`);
+      }
+      if (lines.length === 0) {
+        lines.push('<p class="text-zinc-400">No se reconocieron números del álbum Copa Libertadores 2023.</p>');
+      }
+
+      dom.pasteFeedbackBody.innerHTML = lines.join("");
+      dom.pasteFeedback.classList.remove("hidden");
+
+      if (newlyMarked.length > 0) {
+        showToast(`¡Listo! Se marcaron ${newlyMarked.length} figurita(s)`);
+      } else if (outOfStock.length > 0 && alreadySelected.length === 0) {
+        showToast("Las figuritas de tu lista están agotadas");
+      } else {
+        showToast("Revisa el detalle del marcado");
+      }
+    }
+
+    function sendWhatsAppOrder() {
+      const summary = getOrderSummary();
+      if (summary.totalCount === 0) {
+        showToast("Selecciona al menos una figurita primero");
+        return;
+      }
+      const message = buildWhatsAppMessage();
+      const phone = String(CONFIG.whatsapp).replace(/\D/g, "");
+      const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+
+    function copyOrderText() {
+      const summary = getOrderSummary();
+      if (summary.totalCount === 0) {
+        showToast("No hay figuritas seleccionadas");
+        return;
+      }
+      const message = buildWhatsAppMessage();
+      try {
+        const temp = document.createElement("textarea");
+        temp.value = message;
+        temp.style.position = "fixed";
+        temp.style.opacity = "0";
+        document.body.appendChild(temp);
+        temp.focus();
+        temp.select();
+        document.execCommand("copy");
+        document.body.removeChild(temp);
+        showToast("¡Pedido copiado al portapapeles!");
+      } catch (err) {
+        showToast("No se pudo copiar automáticamente");
+      }
+    }
+
+    /* =========================================================================
+       9. EVENTOS E INICIALIZACIÓN
+       ========================================================================= */
+    function bindEvents() {
+      dom.searchPasteInput.addEventListener("input", (e) => {
+        state.searchRaw = e.target.value;
+        dom.clearInputBtn.classList.toggle("hidden", !state.searchRaw);
+        renderTableRows();
+      });
+
+      dom.searchPasteInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          handleMarkList();
+        }
+      });
+
+      dom.clearInputBtn.addEventListener("click", () => {
+        state.searchRaw = "";
+        dom.searchPasteInput.value = "";
+        dom.clearInputBtn.classList.add("hidden");
+        renderTableRows();
+        dom.searchPasteInput.focus();
+      });
+
+      dom.markListBtn.addEventListener("click", handleMarkList);
+      dom.closeFeedbackBtn.addEventListener("click", () => dom.pasteFeedback.classList.add("hidden"));
+
+      dom.reloadStockBtn.addEventListener("click", () => loadStock(true));
+      dom.retryLoadBtn.addEventListener("click", () => loadStock(true));
+
+      dom.resetFiltersBtn.addEventListener("click", () => {
+        state.filter = "all";
+        state.searchRaw = "";
+        dom.searchPasteInput.value = "";
+        dom.clearInputBtn.classList.add("hidden");
+        renderAll();
+      });
+
+      dom.openDetailBtn.addEventListener("click", () => {
+        renderDetailModal();
+        dom.detailModal.classList.remove("hidden");
+      });
+      dom.closeDetailBtn.addEventListener("click", () => dom.detailModal.classList.add("hidden"));
+      dom.detailModal.addEventListener("click", (e) => {
+        if (e.target === dom.detailModal) dom.detailModal.classList.add("hidden");
+      });
+
+      dom.whatsappBtn.addEventListener("click", sendWhatsAppOrder);
+      dom.modalWhatsappBtn.addEventListener("click", sendWhatsAppOrder);
+      dom.copyOrderBtn.addEventListener("click", copyOrderText);
+
+      dom.clearSelectionBtn.addEventListener("click", () => dom.confirmClearModal.classList.remove("hidden"));
+      dom.cancelClearBtn.addEventListener("click", () => dom.confirmClearModal.classList.add("hidden"));
+      dom.confirmClearModal.addEventListener("click", (e) => {
+        if (e.target === dom.confirmClearModal) dom.confirmClearModal.classList.add("hidden");
+      });
+      dom.confirmClearBtn.addEventListener("click", () => {
+        state.selected.clear();
+        saveSelection();
+        dom.confirmClearModal.classList.add("hidden");
+        renderAll();
+        showToast("Selección limpiada");
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      dom.albumTitle.textContent = CONFIG.nombreAlbum;
+      document.title = `${CONFIG.nombreAlbum} — Catálogo Interactivo`;
+      renderJumpBar();
+      initOfferBanner();
+      bindEvents();
+      loadStock(false);
+    });
+  </script>
+</body>
+</html>
