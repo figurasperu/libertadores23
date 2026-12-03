@@ -78,26 +78,26 @@
   <div class="h-1.5 w-full sport-ribbon"></div>
 
   <!-- ==================== 1. BANNER SUPERIOR DE OFERTA CON CONTADOR EN VIVO ==================== -->
-  <div id="offer-banner" class="relative overflow-hidden bg-gradient-to-r from-black via-pitch-900 to-emerald-950/90 border-b border-amber-400/40 text-white shadow-lg">
+  <div id="offer-banner" class="relative overflow-hidden bg-gradient-to-r from-red-800 via-red-600 to-rose-700 border-b-2 border-amber-400/80 text-white shadow-lg shadow-red-950/50">
     <div class="absolute inset-0 sport-stripes pointer-events-none"></div>
     <div class="relative max-w-7xl mx-auto px-3 sm:px-4 py-3 flex flex-col md:flex-row md:items-center md:justify-between gap-2.5 sm:gap-4">
       <!-- Bloque izquierdo: Oferta y fecha límite -->
       <div class="flex items-start sm:items-center gap-3 min-w-0">
-        <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br from-amber-300 via-amber-400 to-amber-500 text-black shrink-0 shadow-md shadow-amber-500/20">
+        <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br from-amber-300 via-amber-400 to-amber-500 text-black shrink-0 shadow-md shadow-black/30">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
           </svg>
         </span>
         <div class="min-w-0">
           <div class="flex flex-wrap items-center gap-1.5">
-            <span class="px-1.5 py-0.5 rounded bg-emerald-400 text-black text-[10px] font-black tracking-wider uppercase">
+            <span class="px-1.5 py-0.5 rounded bg-black text-amber-300 border border-amber-400/60 text-[10px] font-black tracking-wider uppercase">
               LIBERTADORES 2023
             </span>
-            <p id="offer-title" class="text-sm sm:text-base font-black tracking-tight text-amber-300 leading-snug">
+            <p id="offer-title" class="text-sm sm:text-base font-black tracking-tight text-white drop-shadow-xs leading-snug">
               OFERTA "DESCUENTO 20%"
             </p>
           </div>
-          <p id="offer-end-date" class="text-xs text-emerald-200/90 font-medium mt-0.5">
+          <p id="offer-end-date" class="text-xs text-red-100 font-semibold mt-0.5">
             Termina el 30 de diciembre de 2026 a las 23:59
           </p>
         </div>
@@ -105,29 +105,29 @@
 
       <!-- Bloque derecho: Contador regresivo en vivo -->
       <div class="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-3 shrink-0">
-        <span id="offer-countdown-label" class="text-[11px] sm:text-xs font-bold text-emerald-300 leading-tight">
+        <span id="offer-countdown-label" class="text-[11px] sm:text-xs font-extrabold text-amber-200 leading-tight">
           ⚡ Falta este tiempo para caducar la oferta:
         </span>
 
         <div id="offer-countdown-wrap" class="flex items-center gap-1.5" aria-live="polite">
-          <div class="min-w-[46px] px-2 py-1.5 rounded-xl bg-black/80 border border-amber-400/40 text-center shadow-inner">
-            <span id="cd-days" class="block text-sm sm:text-base font-black leading-none tabular-nums text-amber-300">00</span>
-            <span class="block text-[9px] uppercase tracking-wider text-emerald-300 mt-0.5 font-bold">Días</span>
+          <div class="min-w-[46px] px-2 py-1.5 rounded-xl bg-black/55 border border-amber-300/60 text-center shadow-inner">
+            <span id="cd-days" class="block text-sm sm:text-base font-black leading-none tabular-nums text-white">00</span>
+            <span class="block text-[9px] uppercase tracking-wider text-amber-300 mt-0.5 font-bold">Días</span>
           </div>
-          <span class="text-amber-400 font-black text-xs">:</span>
-          <div class="min-w-[46px] px-2 py-1.5 rounded-xl bg-black/80 border border-amber-400/40 text-center shadow-inner">
-            <span id="cd-hours" class="block text-sm sm:text-base font-black leading-none tabular-nums text-amber-300">00</span>
-            <span class="block text-[9px] uppercase tracking-wider text-emerald-300 mt-0.5 font-bold">Horas</span>
+          <span class="text-amber-300 font-black text-xs">:</span>
+          <div class="min-w-[46px] px-2 py-1.5 rounded-xl bg-black/55 border border-amber-300/60 text-center shadow-inner">
+            <span id="cd-hours" class="block text-sm sm:text-base font-black leading-none tabular-nums text-white">00</span>
+            <span class="block text-[9px] uppercase tracking-wider text-amber-300 mt-0.5 font-bold">Horas</span>
           </div>
-          <span class="text-amber-400 font-black text-xs">:</span>
-          <div class="min-w-[46px] px-2 py-1.5 rounded-xl bg-black/80 border border-amber-400/40 text-center shadow-inner">
-            <span id="cd-minutes" class="block text-sm sm:text-base font-black leading-none tabular-nums text-amber-300">00</span>
-            <span class="block text-[9px] uppercase tracking-wider text-emerald-300 mt-0.5 font-bold">Min</span>
+          <span class="text-amber-300 font-black text-xs">:</span>
+          <div class="min-w-[46px] px-2 py-1.5 rounded-xl bg-black/55 border border-amber-300/60 text-center shadow-inner">
+            <span id="cd-minutes" class="block text-sm sm:text-base font-black leading-none tabular-nums text-white">00</span>
+            <span class="block text-[9px] uppercase tracking-wider text-amber-300 mt-0.5 font-bold">Min</span>
           </div>
-          <span class="text-amber-400 font-black text-xs">:</span>
-          <div class="min-w-[46px] px-2 py-1.5 rounded-xl bg-emerald-400/15 border border-emerald-400/60 text-center shadow-sm">
-            <span id="cd-seconds" class="block text-sm sm:text-base font-black leading-none tabular-nums text-emerald-300">00</span>
-            <span class="block text-[9px] uppercase tracking-wider text-amber-300 mt-0.5 font-bold">Seg</span>
+          <span class="text-amber-300 font-black text-xs">:</span>
+          <div class="min-w-[46px] px-2 py-1.5 rounded-xl bg-amber-400 border border-amber-200 text-center shadow-sm">
+            <span id="cd-seconds" class="block text-sm sm:text-base font-black leading-none tabular-nums text-black">00</span>
+            <span class="block text-[9px] uppercase tracking-wider text-red-900 mt-0.5 font-black">Seg</span>
           </div>
         </div>
 
@@ -1238,10 +1238,10 @@
     }
 
     function applyExpiredOfferUI() {
-      dom.offerBanner.classList.remove("from-black", "via-pitch-900", "to-emerald-950/90", "border-amber-400/40");
+      dom.offerBanner.classList.remove("from-red-800", "via-red-600", "to-rose-700", "border-amber-400/80", "shadow-red-950/50");
       dom.offerBanner.classList.add("from-zinc-950", "via-zinc-900", "to-zinc-900", "border-zinc-700");
       dom.offerTitle.textContent = "Oferta finalizada";
-      dom.offerTitle.classList.remove("text-amber-300");
+      dom.offerTitle.classList.remove("text-white");
       dom.offerTitle.classList.add("text-zinc-400");
       dom.offerEndDate.textContent = "El período promocional ha concluido.";
       dom.offerCountdownLabel.classList.add("hidden");
